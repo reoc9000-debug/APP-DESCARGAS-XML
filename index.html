@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF Compressor Ultra - Premium Tool</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <div class="card">
+      <header class="header">
+        <h1>PDF Compressor</h1>
+        <div class="status-indicator">
+          <span id="statusDot" class="status-dot offline"></span>
+          <span id="statusText">Motor Profesional Desconectado</span>
+        </div>
+        <p class="subtitle">Optimiza tus documentos con tecnología de vanguardia local</p>
+      </header>
+
+      <div class="main-content">
+        <div id="dropZone" class="drop-zone">
+          <div class="drop-content">
+            <span class="icon">📄</span>
+            <p>Arrastra tu PDF aquí o haz clic para buscar</p>
+            <input type="file" id="fileInput" accept="application/pdf" style="display: none;">
+          </div>
+        </div>
+
+        <div id="controls" class="controls" style="display: none;">
+          <div class="mode-selector">
+            <label for="compressionMode" class="comp-label">Modo de Compresión</label>
+            <select id="compressionMode" class="select-input">
+              <option value="prof_ultra" style="font-weight: bold; color: #ff7675;">🚀 Profesional Ultra (Máxima Compresión iLovePDF)</option>
+              <option value="prof_ultra" selected>🚀 Profesional Ultra (Máxima Compresión iLovePDF)</option>
+              <option value="prof_recommended">Profesional (Recomendado)</option>
+              <option value="prof_high">Profesional (Alta Calidad)</option>
+              <option value="prof_extreme">Profesional (Extremo)</option>
+            </select>
+            
+            <div class="option-row">
+              <input type="checkbox" id="grayscale" />
+              <label for="grayscale">Convertir a Escala de Grises</label>
+            </div>
+            
+            <p id="modeHint" class="mode-hint">Ideal para documentos digitales. Mantiene texto seleccionable.</p>
+          </div>
+
+          <div id="progressContainer" class="progress-container" style="display: none;">
+            <div id="progressBar" class="progress-bar"></div>
+            <span id="progressText" class="progress-text">Procesando...</span>
+          </div>
+
+          <div id="fileInfo" class="status-card" style="display: none;">
+            <p id="fileName" style="font-weight: 600;"></p>
+            <div class="comparison">
+              <div class="comp-item">
+                <span class="comp-label">Original</span>
+                <span id="originalSize" class="comp-value">-</span>
+              </div>
+              <div class="comp-item">
+                <span class="comp-label">Comprimido</span>
+                <span id="compressedSize" class="comp-value">-</span>
+              </div>
+            </div>
+            <div id="savingsText" class="savings"></div>
+          </div>
+
+          <div id="loading" class="loading-spinner" style="display: none;"></div>
+          
+          <button id="compressBtn" class="button">Comprimir Ahora</button>
+          <button id="downloadBtn" class="button" style="display: none; background: linear-gradient(135deg, #00b894 0%, #00d2d3 100%);">Descargar PDF Optimizado</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
